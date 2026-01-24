@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog | MyBlog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --primary-accent: #a855f7;
+            --text-light: #f0f0f0;
+            --text-muted: #a0a0b0;
+            --border-color: rgba(255, 255, 255, 0.15);
+            --success-color: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html, body {
+            overflow-x: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+        header {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo a { font-size: 26px; font-weight: 700; color: var(--text-light); text-decoration: none; }
+        .logo svg { width: 28px; height: 28px; fill: var(--primary-accent); }
+        nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+        nav ul a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.3s ease; }
+        nav ul a:hover { color: var(--text-light); }
+        .menu-toggle { display: none; font-size: 30px; cursor: pointer; background: none; border: none; color: var(--text-light); }
+        
+        .container { max-width: 800px; margin: 50px auto; padding: 0 20px; }
+        .form-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: formFadeIn 0.5s ease-out;
+        }
+        @keyframes formFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .form-card h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            background: -webkit-linear-gradient(135deg, var(--primary-accent), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        form { display: flex; flex-direction: column; gap: 25px; }
+        .input-group { display: flex; flex-direction: column; }
+        label { margin-bottom: 10px; font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid #4a4a58;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+        }
+        textarea { resize: vertical; min-height: 200px; }
+        .btn-submit {
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--success-color), #16a34a);
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all .3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+        }
+        footer {
+            background: #101010;
+            color: var(--text-muted);
+            text-align: center; padding: 25px;
+            margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media(max-width: 768px) {
+            nav ul { display: none; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border-color); position: absolute; top: 100%; right: 5%; width: 250px; padding: 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+            nav ul.active { display: flex; }
+            .menu-toggle { display: block; }
+            .form-card { padding: 25px; }
+            .form-card h2 { font-size: 2rem; }
+            .container { margin: 30px auto; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.7,5.2a1.7,1.7,0,0,0-2.4,0L11.5,12,6.2,5.5a1.8,1.8,0,0,0-2.5,0,1.8,1.8,0,0,0,0,2.5L8.9,12,3.7,17.2a1.8,1.8,0,0,0,0,2.5,1.8,1.8,0,0,0,2.5,0L11.5,14l7.8,9.2a1.7,1.7,0,0,0,2.4,0,1.7,1.7,0,0,0,0-2.4L14.1,12l6.6-6.6A1.7,1.7,0,0,0,20.7,5.2Z"></path></svg>
+            <a href="/home">MyBlog</a>
+        </div>
+        <nav>
+            <ul id="menu">
+                <li><a href="/home">Home</a></li>
+                <li><a href="/show-all-blog">Blogs</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <h2>Create a New Masterpiece</h2>
+            <form id="blogForm">
+                <div class="input-group">
+                    <label for="title">Blog Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter an engaging title" required>
+                </div>
+                <div class="input-group">
+                    <label for="describe">Your Story</label>
+                    <textarea id="describe" name="describe" placeholder="Write your amazing story here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M4.776.923A.5.5 0 0 1 5.25.5h5.5a.5.5 0 0 1 .474.423l.252 1.683c.234.03.463.074.686.128l1.6-.24a.5.5 0 0 1 .495.272l2.75 4.764a.5.5 0 0 1-.063.561l-1.285.97c.04.143.072.29.096.439l1.487.093a.5.5 0 0 1 .496.497v2.75a.5.5 0 0 1-.496.497l-1.487.093a2.492 2.492 0 0 1-.096.439l1.285.97a.5.5 0 0 1 .063.561l-2.75 4.764a.5.5 0 0 1-.495.272l-1.6-.24a2.53 2.53 0 0 1-.686.128l-.252 1.683a.5.5 0 0 1-.474.423h-5.5a.5.5 0 0 1-.474-.423l-.252-1.683a2.53 2.53 0 0 1-.686-.128l-1.6.24a.5.5 0 0 1-.495-.272L.22 12.16a.5.5 0 0 1 .063-.561l1.285-.97a2.492 2.492 0 0 1 .096-.439l-1.487-.093A.5.5 0 0 1 0 9.25v-2.75a.5.5 0 0 1 .496-.497l1.487-.093a2.492 2.492 0 0 1-.096-.439L.283 4.561a.5.5 0 0 1-.063-.561L2.97.236a.5.5 0 0 1 .495-.272l1.6.24c.223-.054.452-.098.686-.128L4.776.923zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>
+                    Publish Blog
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 MyBlog | All Rights Reserved</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function toggleMenu() { document.getElementById("menu").classList.toggle("active"); }
+        const form = document.getElementById("blogForm");
+        const userId = '<%= new_user._id %>';
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const title = form.elements['title'].value;
+            const describe = form.elements['describe'].value;
+            if (!title || !describe) {
+                Swal.fire({ icon: 'warning', title: 'Oops!', text: 'Please fill out both title and description!', background: '#1e1e1e', color: '#f0f0f0' });
+                return;
+            }
+            try {
+                const res = await fetch(`/creat-blog/${userId}`, {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ title, describe }),
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({ icon: 'success', title: 'Published!', text: data.message, timer: 2000, showConfirmButton: false, background: '#1e1e1e', color: '#f0f0f0' });
+                    form.reset();
+                } else {
+                    Swal.fire({ icon: 'error', title: 'Error!', text: data.message, background: '#1e1e1e', color: '#f0f0f0' });
+                }
+            } catch (err) {
+                console.log(err);
+                Swal.fire({ icon: 'error', title: 'Something went wrong!', text: 'Please try again later.', background: '#1e1e1e', color: '#f0f0f0' });
+            }
+        });
+    </script>
+</body>
+</html>
+
